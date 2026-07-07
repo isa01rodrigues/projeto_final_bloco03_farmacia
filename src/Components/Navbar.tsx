@@ -12,8 +12,9 @@ function Navbar() {
 
                     <div className='flex gap-4'>
                         Produtos
-                        Categorias
-                        Cadastrar Categoria
+                        <Link to='/categoria' className='hover:underline'>Categoria</Link>
+                        <Link to='/cadastrarCategoria' className='hover:underline'>Cadastrar Categoria</Link>
+
                         Perfil
                         Sair
                     </div>
