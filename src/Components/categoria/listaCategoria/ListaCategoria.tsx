@@ -36,8 +36,8 @@ function ListaCategoria() {
             </span>
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {categoria.map((categoria) => (
-              <CardCategoria key={categoria.id} categoria={categoria} />
+            {categoria.map((categorias) => (
+              <CardCategoria key={categorias.id} categorias={categorias} />
             ))}
           </div>
         </div>

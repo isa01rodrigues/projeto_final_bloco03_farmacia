@@ -15,7 +15,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
-          <Route path="/categoria" element={<ListaCategoria />} />
+          <Route path="/categorias" element={<ListaCategoria />} />
           <Route path="/cadastrarCategoria" element={<FormCategoria />} />
           <Route path="/editarCategoria/:id" element={<FormCategoria />} />
           <Route path="/deletarCategoria/:id" element={<DeletarCategoria />} />

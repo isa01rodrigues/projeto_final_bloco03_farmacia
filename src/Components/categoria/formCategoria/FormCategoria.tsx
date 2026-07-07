@@ -7,7 +7,7 @@ import { ClipLoader } from "react-spinners";
 function FormCategoria() {
   const navigate = useNavigate();
 
-  const [categoria, setCategoria] = useState<Categoria>({} as Categoria);
+  const [categorias, setCategoria] = useState<Categoria>({} as Categoria);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -15,7 +15,7 @@ function FormCategoria() {
 
   async function buscarPorId(id: string) {
     try {
-      await buscar(`/categoria/${id}`, setCategoria, {});
+      await buscar(`/categorias/${id}`, setCategoria, {});
     } catch (error: any) {
       if (error.toString().includes("401")) {
       }
@@ -30,13 +30,13 @@ function FormCategoria() {
 
   function atualizarEstado(e: ChangeEvent<HTMLInputElement>) {
     setCategoria({
-      ...categoria,
+      ...categorias,
       [e.target.name]: e.target.value,
     });
   }
 
   function retornar() {
-    navigate("/categoria");
+    navigate("/categorias");
   }
 
   async function gerarNovaCategoria(e: FormEvent<HTMLFormElement>) {
@@ -45,7 +45,7 @@ function FormCategoria() {
 
     if (id !== undefined) {
       try {
-        await atualizar("/categoria", categoria, setCategoria, {});
+        await atualizar("/categorias", categorias, setCategoria, {});
 
         alert("A categoria foi atualizada com sucesso!");
       } catch (error: any) {
@@ -56,7 +56,7 @@ function FormCategoria() {
       }
     } else {
       try {
-        await cadastrar("/categoria", categoria, setCategoria, {});
+        await cadastrar("/categorias", categorias, setCategoria, {});
 
         alert("A categoria foi cadastrada com sucesso!");
       } catch (error: any) {
@@ -74,6 +74,7 @@ function FormCategoria() {
   return (
     <div className="container flex flex-col items-center justify-center mx-auto">
       <h1 className="text-4xl text-center my-8">
+       
         {id === undefined ? "Cadastrar Categoria" : "Editar Categoria"}
       </h1>
 
@@ -84,7 +85,7 @@ function FormCategoria() {
             type="text"
             placeholder="Descreva a categoria"
             name="descricao"
-            value={categoria.descricao}
+            value={categorias.descricao}
             onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
             className="border-2 border-slate-700 rounded p-2"
           />

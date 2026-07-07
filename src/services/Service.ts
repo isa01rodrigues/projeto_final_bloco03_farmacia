@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://farmacia-jjxo.onrender.com/",
+  baseURL: "https://farmacia-jjxo.onrender.com",
 });
 
 //Função do CRUD

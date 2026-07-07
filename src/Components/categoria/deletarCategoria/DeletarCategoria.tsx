@@ -8,14 +8,14 @@ import { ClipLoader } from "react-spinners";
 function DeletarCategoria() {
   const navigate = useNavigate();
 
-  const [categoria, setCategoria] = useState<Categoria>({} as Categoria);
+  const [categorias, setCategoria] = useState<Categoria>({} as Categoria);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const { id } = useParams<{ id: string }>();
 
   async function buscarPorId(id: string) {
     try {
-      await buscar(`/categoria/${id}`, setCategoria, {});
+      await buscar(`/categorias/${id}`, setCategoria, {});
     } catch (error) {
       alert("Erro ao buscar a categoria.");
     }
@@ -31,7 +31,7 @@ function DeletarCategoria() {
     setIsLoading(true);
 
     try {
-      await deletar (`/categoria/${id}`, setCategoria, );
+      await deletar (`/categorias/${id}`, setCategoria, );
       alert("Categoria apagada com sucesso");
     } catch (error) {
       alert("Erro ao deletar a categoria.");
@@ -42,7 +42,7 @@ function DeletarCategoria() {
   }
 
   function retornar() {
-    navigate("/categoria");
+    navigate("/categorias");
   }
 
   return (
@@ -59,7 +59,7 @@ function DeletarCategoria() {
         </header>
 
         <p className="p-8 text-3xl bg-slate-200 h-full">
-          {categoria.descricao}
+          {categorias.descricao}
         </p>
 
         <div className="flex">
